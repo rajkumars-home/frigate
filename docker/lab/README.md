@@ -1,9 +1,9 @@
-# Lab image: Frigate 0.18.3 with recording decode-error recovery
+# Lab image: Frigate 0.18.4 with recording decode-error recovery
 
-Branch `lab/0.18.3-decode-recovery` = tag `v0.18.3` + the fix commit from
+Branch `lab/0.18.4-decode-recovery` = tag `v0.18.4` + the fix commit from
 `fix/recording-decode-error-recovery` + this folder. Not for upstream.
 
-The image is the official `ghcr.io/blakeblackshear/frigate:0.18.3` (pinned by digest) with
+The image is the official `ghcr.io/blakeblackshear/frigate:0.18.4` (pinned by digest) with
 `/opt/frigate/web` replaced by the web build of this branch. The web build uses the same
 commands as `docker/main/Dockerfile` (`web-build` stage).
 
@@ -14,9 +14,9 @@ Frigate (it peaks at about 3.6 GB):
     cd web && docker run --rm --memory=6g --memory-swap=6g --cpus=3 \
       -e NODE_OPTIONS=--max-old-space-size=4608 -v "$PWD":/work -w /work node:20 sh -c \
       'npm install && npm run build && mv dist/BASE_PATH/monacoeditorwork/* dist/assets/ && rm -rf dist/BASE_PATH'
-    cd .. && docker build -f docker/lab/Dockerfile -t frigate-lab:0.18.3-decode-recovery-<fix commit> .
+    cd .. && docker build -f docker/lab/Dockerfile -t frigate-lab:0.18.4-decode-recovery-<fix commit> .
 
-Built this way, the web folder differs from a rebuild of unmodified `v0.18.3` only in the
+Built this way, the web folder differs from a rebuild of unmodified `v0.18.4` only in the
 `HlsVideoPlayer` chunk.
 
-Roll back by pointing compose at the official `0.18.3` image again.
+Roll back by pointing compose at the official `0.18.4` image again.
