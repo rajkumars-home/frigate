@@ -1,7 +1,7 @@
 # Lab image: Frigate 0.18.4 with recording decode-error recovery
 
-Branch `lab/0.18.4-decode-recovery` = tag `v0.18.4` + the fix commit from
-`fix/recording-decode-error-recovery` + this folder. Not for upstream.
+Branch `lab/0.18.4-decode-recovery` = tag `v0.18.4` + the fix commit `0edd77d` from
+`fix/recording-decode-error-recovery-0.18.4` + this folder. Not for upstream.
 
 The image is the official `ghcr.io/blakeblackshear/frigate:0.18.4` (pinned by digest) with
 `/opt/frigate/web` replaced by the web build of this branch. The web build uses the same
